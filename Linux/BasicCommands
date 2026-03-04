@@ -1,0 +1,21 @@
+User & Group Management:-
+1. $sudo groupadd devops-team [For creating any group].
+2. $tail /etc/group [check after creating any group].
+3. $sudo useradd -m -g devops-team devops_user [for creating user and sets primary group].
+	-m → creates home directory
+	-g → sets primary group
+4. $sudo usermod -s /bin/bash devops_user [for change user's default shell].
+5. $sudo passwd devops_user [For set a password].
+6. $su devops_user [for Login to any user].
+7. $sudo usermod -aG sudo devops_user [Grant sudo access to a user].
+	-a → append (important, don’t remove other groups)
+	-G → secondary group
+8. Restrict SSH Login:
+	sudo vim /etc/ssh/sshd_config [Open This file and add one of the option at bottom of the file].
+	
+	OptionA. AllowUsers user1 user2 [If you want only certain users to log in via SSH:].
+	OptionB. DenyUsers baduser testuser [If you want to block specific users:].
+	OptionC. AllowGroups devops-team [If you want only a group (like devops_team) to access SSH, Now only members of that group can SSH].
+	
+	sudo systemctl restart ssh [Restart SSH].
+	
