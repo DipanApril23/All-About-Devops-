@@ -1,16 +1,21 @@
-User & Group Management:-
+A. User & Group Management:-
+
 1. $sudo groupadd devops-team [For creating any group].
 2. $tail /etc/group [check after creating any group].
-3. $sudo useradd -m -g devops-team devops_user [for creating user and sets primary group].
+3. $sudo groupdel devops-team [For Delete any group in linux, it delete the group completely no mattar user in the group or not].
+4. $sudo useradd -m -g devops-team devops_user [for creating user and sets primary group].
 	-m → creates home directory
 	-g → sets primary group
-4. $sudo usermod -s /bin/bash devops_user [for change user's default shell].
-5. $sudo passwd devops_user [For set a password].
-6. $su devops_user [for Login to any user].
-7. $sudo usermod -aG sudo devops_user [Grant sudo access to a user].
+5. $sudo userdel -r devops_user [Delete any user from linux].
+6. $groups devops_user [Check which groups a user belongs to].
+7. $sudo gpasswd -d devops_user devops-team [For remove any user from a particular group].
+8. $sudo usermod -s /bin/bash devops_user [for change user's default shell].
+9. $sudo passwd devops_user [For set a password].
+10. $su devops_user [for Login to any user].
+11. $sudo usermod -aG sudo devops_user [Grant sudo access to a user].
 	-a → append (important, don’t remove other groups)
 	-G → secondary group
-8. Restrict SSH Login:
+12. Restrict SSH Login:
 	sudo vim /etc/ssh/sshd_config [Open This file and add one of the option at bottom of the file].
 	
 	OptionA. AllowUsers user1 user2 [If you want only certain users to log in via SSH:].
@@ -18,4 +23,25 @@ User & Group Management:-
 	OptionC. AllowGroups devops-team [If you want only a group (like devops_team) to access SSH, Now only members of that group can SSH].
 	
 	sudo systemctl restart ssh [Restart SSH].
-	
+-----------------------------------------------------------------------------------------------------------------------------------------------------------	
+B. File & Directory Permissions:-
+
+1. $sudo mkdir /devops_workspace [Create any directory under root].
+2. $sudo touch project_notes.txt [create any file under /devops_workspace directory].
+3. set permissions in any file:  
+	r     w     x
+	0	  0     0  -> 0
+	0	  0		1  -> 1
+	0	  1		0  -> 2
+	0	  1		1  -> 3
+	1	  0		0  -> 4
+	1	  0		1  -> 5
+	1	  1		0  -> 6
+	1	  1		1  -> 7
+  [r = read, w = write, x = execution]
+  [0 = permission not Given , 1 = permission Given]
+  e.g. If we set permissions: Owner can edit, group can read, others have no access we have to give:
+  $sudo chmod 640 project_notes.txt 
+4. $sudo rmdir devops_workspace [delete directory if its empty].
+5. $sudo rm -r devops_workspace/ [delete directory if it's not empty].
+
